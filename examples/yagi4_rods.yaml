@@ -1,0 +1,36 @@
+# 4-element Yagi for 1090 MHz: rod reflector, folded-dipole driver, two rod directors.
+# Starting values are rule-of-thumb numbers, replace them with your own design.
+# Lengths are in cm. x_after + gap_cm keeps the elements in order while optimizing.
+control:
+  freq_mhz: 1090.0
+  z0_ohm: 50.0
+  wire_radius_mm: 0.5
+  conductivity: 58000000.0
+  sweep: {start_mhz: 1000, stop_mhz: 1200, step_mhz: 1}
+
+objective:
+  gain_weight: 2.0
+  swr_goal: 1.0
+  swr_weight: 2.0
+  front_back_weight: 0.005
+  front_back_goal_db: 16
+
+blueprint:
+  allowance_mm: 5      # elements are drawn with this much extra wire at open ends
+
+model:
+  - {id: reflector,  type: rod,           length_cm: 13.8, x_pos_cm: 0.0}
+  - {id: driven,     type: folded_dipole, length_cm: 12.6, spacing_cm: 1.5,
+     x_after: reflector, gap_cm: 5.5, is_feed: true}
+  - {id: director1,  type: rod,           length_cm: 12.0, x_after: driven,    gap_cm: 3.0}
+  - {id: director2,  type: rod,           length_cm: 11.6, x_after: director1, gap_cm: 8.0}
+
+optimize:
+  - {name: reflector.length_cm,  lo: 12.5, hi: 15.0}
+  - {name: driven.length_cm,     lo: 11.0, hi: 14.0}
+  - {name: driven.spacing_cm,    lo: 0.8,  hi: 3.0}
+  - {name: driven.gap_cm,        lo: 3.5,  hi: 8.0}
+  - {name: director1.length_cm,  lo: 10.5, hi: 13.5}
+  - {name: director1.gap_cm,     lo: 2.0,  hi: 6.0}
+  - {name: director2.length_cm,  lo: 10.0, hi: 13.0}
+  - {name: director2.gap_cm,     lo: 4.0,  hi: 12.0}

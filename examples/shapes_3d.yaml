@@ -1,0 +1,17 @@
+# Elements that bend along the boom: V shapes, a horn-like element and a Moxon-style element.
+# Syntax demo, not a tuned antenna.   python -m yagiopt blueprint examples/shapes_3d.yaml
+control:
+  freq_mhz: 1090.0
+
+model:
+  - {id: driven, type: vee, arm_length_cm: 6.2, angle_deg: 170, x_pos_cm: 0.0, is_feed: true}
+  - {id: vee1,   type: vee, arm_length_cm: 6.2, angle_deg: 140, x_after: driven, gap_cm: 4.0}
+  - {id: horn1,  type: horn, depth_cm: 5.0, flare_cm: 4.0, k: 2.0, feed_gap_cm: 0.5,
+     x_after: vee1, gap_cm: 5.0}
+  - {id: moxon1, type: moxon, direction: forward, width_cm: 9.0, tail_cm: 2.0,
+     x_after: horn1, gap_cm: 9.0}
+
+optimize:
+  - {name: driven.angle_deg,  lo: 140, hi: 180}
+  - {name: vee1.angle_deg,    lo: 100, hi: 180}
+  - {name: vee1.arm_length_cm, lo: 5.0, hi: 7.5}

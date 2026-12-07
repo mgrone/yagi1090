@@ -1,0 +1,24 @@
+# 3-element Yagi for the 20 m band (14.2 MHz), tube elements. Rule-of-thumb starting values,
+# not a tuned design. The blueprint picks a reduced scale on its own (see blueprint.pdf).
+control:
+  freq_mhz: 14.2
+  z0_ohm: 50.0
+  wire_radius_mm: 6.0
+  target_seg_len_cm: 50
+  conductivity: 3.5e7            # aluminium
+  sweep: {start_mhz: 13.8, stop_mhz: 14.6, step_mhz: 0.05}
+
+blueprint:
+  allowance_mm: 50
+
+model:
+  - {id: reflector, type: rod, length_cm: 1040, x_pos_cm: 0}
+  - {id: driven,    type: rod, length_cm: 990,  x_after: reflector, gap_cm: 420, is_feed: true}
+  - {id: director,  type: rod, length_cm: 940,  x_after: driven,    gap_cm: 420}
+
+optimize:
+  - {name: reflector.length_cm, lo: 980, hi: 1100}
+  - {name: driven.length_cm,    lo: 930, hi: 1050}
+  - {name: director.length_cm,  lo: 880, hi: 1000}
+  - {name: driven.gap_cm,       lo: 300, hi: 550}
+  - {name: director.gap_cm,     lo: 300, hi: 550}

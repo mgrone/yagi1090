@@ -1,0 +1,36 @@
+# Moxon-style driven element and reflector plus two directors for 1090 MHz.
+# The moxon element is a straight section with both ends bent 90 degrees along the boom.
+# The reflector's tails point forward, the driven element's tails point backward, and
+# tip_gap_cm sets the clearance between the facing tail tips whatever the tail lengths are.
+# Starting values are rule-of-thumb numbers, not a tuned design.
+control:
+  freq_mhz: 1090.0
+  z0_ohm: 50.0
+  wire_radius_mm: 0.5
+  conductivity: 58000000.0
+  sweep: {start_mhz: 1000, stop_mhz: 1200, step_mhz: 1}
+
+objective:
+  gain_weight: 2.0
+  swr_goal: 1.0
+  swr_weight: 2.0
+  front_back_weight: 0.005
+  front_back_goal_db: 16
+
+model:
+  - {id: reflector, type: moxon, direction: forward,  width_cm: 11.0, tail_cm: 2.5, x_pos_cm: 0.0}
+  - {id: driven,    type: moxon, direction: backward, width_cm: 10.4, tail_cm: 2.3,
+     x_after: reflector, tip_gap_cm: 0.5, is_feed: true}
+  - {id: director1, type: rod, length_cm: 11.6, x_after: driven,    gap_cm: 4.5}
+  - {id: director2, type: rod, length_cm: 11.2, x_after: director1, gap_cm: 7.0}
+
+optimize:
+  - {name: reflector.width_cm,  lo: 9.5, hi: 12.5}
+  - {name: reflector.tail_cm,   lo: 1.5, hi: 3.5}
+  - {name: driven.width_cm,     lo: 9.0, hi: 12.0}
+  - {name: driven.tail_cm,      lo: 1.5, hi: 3.5}
+  - {name: driven.tip_gap_cm,   lo: 0.2, hi: 1.5}
+  - {name: director1.length_cm, lo: 10.0, hi: 13.0}
+  - {name: director1.gap_cm,    lo: 3.0,  hi: 7.0}
+  - {name: director2.length_cm, lo: 9.5,  hi: 12.5}
+  - {name: director2.gap_cm,    lo: 5.0,  hi: 10.0}

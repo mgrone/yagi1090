@@ -1,0 +1,66 @@
+control:
+  freq_mhz: 1090.0
+  z0_ohm: 50.0
+  wire_radius_mm: 0.5
+  conductivity: 58000000.0
+  sweep: {start_mhz: 1000, stop_mhz: 1200, step_mhz: 1}
+
+objective: {
+    gain_weight: 2.0, 
+    swr_goal: 1.0, 
+    swr_weight: 1.0,
+    front_back_weight: 0.05,
+    front_back_goal_db: 16
+  }
+
+blueprint: {allowance_mm: 5}
+
+model:
+- { 
+    id: reflector, 
+    type: vee, 
+    arm_length_cm: 6.5, 
+    angle_deg: 150.0,
+    direction: forward, 
+    x_pos_cm: 0
+  }
+
+- {
+    id: driven, 
+    type: vee, 
+    arm_length_cm: 6.3, 
+    angle_deg: 150.0,
+    x_after: reflector, 
+    direction: backward, 
+    gap_cm: 6.0,
+    is_feed: true}
+
+- {
+    id: director1, 
+    type: vee, 
+    arm_length_cm: 6.25, 
+    angle_deg: 150.0,
+    x_after: driven, 
+    gap_cm: 4.5}
+
+- {
+    id: director2, 
+    type: vee, 
+    arm_length_cm: 6.18, 
+    angle_deg: 150.0,
+    x_after: director1, 
+    gap_cm: 6.0
+  }
+
+optimize:
+- {name: reflector.arm_length_cm, lo: 5.5, hi: 8.0, default: 6.543739597035948}
+- {name: reflector.angle_deg, lo: 140.0, hi: 170.0, default: 144.775039873677}
+- {name: driven.arm_length_cm, lo: 5.0, hi: 7.0, default: 6.387887536496313}
+- {name: driven.angle_deg, lo: 120.0, hi: 170.0, default: 153.63497718304941}
+- {name: driven.gap_cm, lo: 4.0, hi: 7.0, default: 6.152418865034409}
+- {name: director1.arm_length_cm, lo: 5.0, hi: 7.0, default: 6.256362255292989}
+- {name: director1.angle_deg, lo: 140.0, hi: 170.0, default: 151.96451641507548}
+- {name: director1.gap_cm, lo: 3.7, hi: 6.0, default: 4.257740817531965}
+- {name: director2.arm_length_cm, lo: 5.0, hi: 7.0, default: 6.222965585340035}
+- {name: director2.angle_deg, lo: 120.0, hi: 150.0, default: 141.74655710427953}
+- {name: director2.gap_cm, lo: 5.0, hi: 7.0, default: 6.0124924131226365}

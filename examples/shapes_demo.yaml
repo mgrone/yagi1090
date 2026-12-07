@@ -1,0 +1,21 @@
+# Geometry demo: one of several shapes per element. This shows the syntax,
+# it is not a tuned antenna. Try:  python -m yagiopt blueprint examples/shapes_demo.yaml
+control:
+  freq_mhz: 1090.0
+
+blueprint:
+  allowance_mm: 5
+
+model:
+  - {id: screen,  type: rods,   n_rods: 3, length_cm: 14.0, pitch_cm: 4.0, x_pos_cm: 0.0}
+  - {id: driven,  type: loop,   circumference_cm: 28.0, aspect: 1.0,
+     x_after: screen, gap_cm: 6.0, is_feed: true}
+  - {id: d1,      type: quad,   height_cm: 8.0, width_cm: 8.0, x_after: driven, gap_cm: 4.0}
+  - {id: d2,      type: polyline, closed: true,
+     points_cm: [[0, 5], [5, 0], [0, -5], [-5, 0]], x_after: d1, gap_cm: 5.0}
+  - {id: grid,    type: grid_reflector, height_cm: 12.0, width_cm: 12.0, pitch_cm: 3.0,
+     x_after: d2, gap_cm: 8.0}
+
+optimize:
+  - {name: driven.circumference_cm, lo: 24.0, hi: 32.0}
+  - {name: d1.height_cm,            lo: 6.0,  hi: 10.0}

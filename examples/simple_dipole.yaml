@@ -1,0 +1,36 @@
+control:
+  freq_mhz: 1090.0
+  z0_ohm: 50.0
+  wire_radius_mm: 0.5
+  conductivity: 5.8e+7
+  sweep: {start_mhz: 1000, stop_mhz: 1200, step_mhz: 1}
+
+objective:
+  gain_weight: 2.0
+  swr_goal: 1.0        # narrow-band design target
+  swr_weight: 1.0     # dB-equivalent cost per unit of SWR above the goal
+  #front_back_weight: 0.1
+  #front_back_goal_db: 20
+  
+
+blueprint:
+  allowance_mm: 5      # elements are drawn with this much extra wire at open ends
+
+model:
+  - { 
+      id: driven,     
+      type: rod, 
+      length_cm: 13.0, 
+      x_pos_cm: 0,
+      is_feed: true
+    }
+
+
+optimize:
+ # - {name: reflector.length_cm,  lo: 12.5, hi: 15.0}
+   - {name: driven.length_cm,     lo: 11.0, hi: 14.0}
+ # - {name: driven.gap_cm,        lo: 2.0,  hi: 8.0}
+ # - {name: director1.length_cm,  lo: 10.5, hi: 13.5}
+ # - {name: director1.gap_cm,     lo: 1.5,  hi: 3.0}
+ # - {name: director2.length_cm,  lo: 10.0, hi: 13.0}
+ # - {name: director2.gap_cm,     lo: 4.0,  hi: 7.0}
